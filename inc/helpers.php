@@ -238,3 +238,57 @@ function holymoda_script( $key ) {
 		echo '<p class="hm-script hm-gold-shine">' . esc_html( $text ) . '</p>';
 	}
 }
+
+/**
+ * Image d'une catégorie de produits.
+ * 1) l'image définie dans Produits › Catégories ;
+ * 2) sinon, la photo du produit le plus vendu de la catégorie (ou du plus récent).
+ * Le résultat est mis en cache 12 h et vidé à chaque modification de produit.
+ *
+ * @param WP_Term $term Catégorie.
+ * @return int ID de pièce jointe (0 si rien).
+ */
+function holymoda_term_image_id( $term ) {
+	$id = absint( get_term_meta( $term->term_id, 'thumbnail_id', true ) );
+	if ( $id ) {
+		return $id;
+	}
+	$key    = 'hm_cat_img_' . $term->term_id;
+	$cached = get_transient( $key );
+	if ( false !== $cached ) {
+		return absint( $cached );
+	}
+	$base = array(
+		'post_type'      => 'product',
+		'post_status'    => 'publish',
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+		'no_found_rows'  => true,
+		'meta_query'     => array( array( 'key' => '_thumbnail_id', 'compare' => 'EXISTS' ) ), // phpcs:ignore
+		'tax_query'      => array( // phpcs:ignore
+			array(
+				'taxonomy'         => 'product_cat',
+				'field'            => 'term_id',
+				'terms'            => $term->term_id,
+				'include_children' => true,
+			),
+		),
+	);
+	// Le plus vendu…
+	$ids = get_posts( array_merge( $base, array( 'meta_key' => 'total_sales', 'orderby' => array( 'meta_value_num' => 'DESC', 'date' => 'DESC' ) ) ) ); // phpcs:ignore
+	// …sinon le plus récent.
+	if ( ! $ids ) {
+		$ids = get_posts( array_merge( $base, array( 'orderby' => 'date', 'order' => 'DESC' ) ) );
+	}
+	$id = $ids ? absint( get_post_thumbnail_id( $ids[0] ) ) : 0;
+	set_transient( $key, $id, 12 * HOUR_IN_SECONDS );
+	return $id;
+}
+
+add_action(
+	'save_post_product',
+	function () {
+		global $wpdb;
+		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_hm\_cat\_img\_%' OR option_name LIKE '\_transient\_timeout\_hm\_cat\_img\_%'" ); // phpcs:ignore
+	}
+);
