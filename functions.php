@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HOLYMODA_VERSION', '1.2.1' );
+define( 'HOLYMODA_VERSION', '1.2.2' );
 define( 'HOLYMODA_URI', get_template_directory_uri() );
 define( 'HOLYMODA_DIR', get_template_directory() );
 

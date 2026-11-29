@@ -849,3 +849,40 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 @media (max-width: 600px) { .hm-about-values { grid-template-columns: 1fr; } }
 .hm-about-cta { padding-bottom: 96px; }
+
+/* v1.2.2 — Cartes Univers, style « coups de cœur » */
+.hm-cat--card {
+	position: relative; gap: 0; padding: 14px; border-radius: 26px;
+	background: linear-gradient(180deg, #fff 0%, var(--hm-tint) 100%);
+	border: 1px solid var(--hm-line);
+	transition: transform .4s var(--hm-ease), box-shadow .4s, border-color .4s;
+}
+.hm-cat--card:hover { transform: translateY(-6px); border-color: var(--hm-gold); box-shadow: 0 24px 50px rgba(77,20,52,.12); }
+.hm-cat--card .hm-cat__media { aspect-ratio: 1 / 1; border-radius: 18px; background: #fff; }
+.hm-cat--card .hm-cat__media img { transition: transform .6s var(--hm-ease); }
+.hm-cat--card:hover .hm-cat__media img { transform: scale(1.06); }
+.hm-cat__badge {
+	position: absolute; top: 12px; left: 12px; z-index: 1; padding: 5px 11px; border-radius: 30px;
+	background: rgba(255,255,255,.9); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+	font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--hm-violet);
+}
+.hm-cat__body { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 18px 64px 6px 6px; }
+.hm-cat--card .hm-cat__count { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--hm-gold-text); }
+.hm-cat--card .hm-cat__name { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--hm-violet); }
+.hm-cat__go {
+	position: absolute; right: 4px; bottom: 4px; width: 48px; height: 48px; border-radius: 50%;
+	display: flex; align-items: center; justify-content: center;
+	background: var(--hm-gold); color: var(--hm-violet); box-shadow: 0 8px 20px rgba(212,175,0,.35);
+	transition: transform .35s var(--hm-ease), background .35s, color .35s;
+}
+.hm-cat--card:hover .hm-cat__go { transform: rotate(-45deg); background: var(--hm-violet); color: var(--hm-gold); }
+@media (max-width: 900px) {
+	.hm-cat--card { padding: 8px; border-radius: 20px; }
+	.hm-cat--card .hm-cat__media { border-radius: 14px; }
+	.hm-cat__body { padding: 12px 44px 4px 4px; }
+	.hm-cat--card .hm-cat__name { font-size: 16px; }
+	.hm-cat--card .hm-cat__count { font-size: 10px; }
+	.hm-cat__go { width: 36px; height: 36px; right: 2px; bottom: 2px; }
+	.hm-cat__go svg { width: 16px; height: 16px; }
+	.hm-cat__badge { top: 8px; left: 8px; font-size: 10px; padding: 4px 9px; }
+}

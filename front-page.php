@@ -138,11 +138,18 @@ if ( $hm_marquee ) :
 		<?php holymoda_script( 'cats_script' ); ?>
 		<h2 class="hm-h2"><?php echo holymoda_title( holymoda_opt( 'cats_title' ) ); // phpcs:ignore ?></h2>
 		<div class="hm-cats hm-stagger">
-			<?php foreach ( $hm_cats as $hm_term ) : ?>
+			<?php foreach ( $hm_cats as $hm_n => $hm_term ) : ?>
 				<?php $hm_thumb = holymoda_term_image_id( $hm_term ); ?>
-				<a class="hm-cat" href="<?php echo esc_url( get_term_link( $hm_term ) ); ?>">
-					<div class="hm-cat__media"><?php echo $hm_thumb ? wp_get_attachment_image( $hm_thumb, 'woocommerce_thumbnail', false, array( 'class' => 'hm-cover', 'loading' => 'lazy' ) ) : ''; // phpcs:ignore ?></div>
-					<div class="hm-cat__row"><span class="hm-cat__name"><?php echo esc_html( $hm_term->name ); ?></span><span class="hm-cat__count"><?php echo esc_html( sprintf( _n( '%d bijou', '%d bijoux', $hm_term->count, 'holymoda' ), $hm_term->count ) ); ?></span></div>
+				<a class="hm-cat hm-cat--card" href="<?php echo esc_url( get_term_link( $hm_term ) ); ?>">
+					<div class="hm-cat__media">
+						<?php echo $hm_thumb ? wp_get_attachment_image( $hm_thumb, 'woocommerce_thumbnail', false, array( 'class' => 'hm-cover', 'loading' => 'lazy' ) ) : ''; // phpcs:ignore ?>
+						<span class="hm-cat__badge"><?php echo esc_html( sprintf( '%02d', $hm_n + 1 ) ); ?></span>
+					</div>
+					<div class="hm-cat__body">
+						<span class="hm-cat__count"><?php echo esc_html( sprintf( _n( '%d bijou', '%d bijoux', $hm_term->count, 'holymoda' ), $hm_term->count ) ); ?></span>
+						<span class="hm-cat__name"><?php echo esc_html( $hm_term->name ); ?></span>
+						<span class="hm-cat__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+					</div>
 				</a>
 			<?php endforeach; ?>
 		</div>
