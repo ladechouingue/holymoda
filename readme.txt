@@ -1,0 +1,50 @@
+=== Holy Moda ===
+Thème WooCommerce sur mesure — Holy Moda, la maison des bijoux glorieux.
+Version : 1.1.4 · WordPress 6.0+ · WooCommerce 7.0+ · PHP 7.4+
+
+== Installation ==
+1. Sauvegarder le site (fichiers + base de données).
+2. Apparence › Thèmes › Ajouter › Téléverser un thème › holymoda.zip › Installer.
+3. Cliquer sur « Prévisualisation en direct » AVANT d'activer pour tout vérifier, puis Activer.
+
+== Réglages ==
+Apparence › Personnaliser › Holy Moda :
+- Général & WhatsApp : numéro (ex. 2250700000000), bandeau du haut.
+- Accueil : textes, photos de la bannière, catégories en vignettes (slugs), bloc cadeaux, librairie, notre histoire.
+- Réseaux & pied de page, Fiche produit.
+Logo : Apparence › Personnaliser › Identité du site (sinon le logo fourni est utilisé).
+
+Menus (Apparence › Menus) : « Menu principal », « Pied de page — Boutique », « Pied de page — Aide », « Pied de page — Mentions ».
+Images des vignettes catégories : Produits › Catégories › modifier › Miniature.
+Filtres boutique : automatiques (sous-catégories de Matières, Personnages, Religion) ou widgets dans « Filtres boutique ».
+
+== WooCommerce conseillé ==
+WooCommerce › Réglages › Général : séparateur de milliers = espace, décimales = 0.
+
+== Accueil Elementor ==
+Décocher « Utiliser l'accueil du thème » (Général & WhatsApp) pour afficher la page d'accueil Elementor existante.
+Les pages construites avec Elementor s'affichent en pleine largeur.
+
+== Nouveautés 1.1.0 ==
+* Bannière d'accueil en diaporama plein écran (jusqu'à 3 diapos) : barre de progression, compteur, bouton pause, zoom lent sur les images. Diapos 2 et 3 : Personnaliser > Holy Moda > Bannière (une diapo n'apparaît que si son titre est rempli).
+* Surtitres manuscrits dorés avec reflet animé, titres serrés terminés par un point doré.
+* En-tête en verre flouté qui se réduit au défilement + indicateur de la section en cours.
+* Apparitions en cascade au défilement, carrousel 3D des nouveautés, bandeau défilant (Bannière > Bandeau défilant, éléments séparés par |).
+* Section sombre « Nos coups de cœur » : produits mis en avant (étoile dans Produits), sinon les meilleures ventes.
+* Bouton rond doré « + » sur chaque carte produit (ajout au panier sans recharger la page) ; flèche vers la fiche pour les produits à options.
+* Bouton retour en haut avec progression ; bouton WhatsApp déplacé à gauche.
+* Les animations sont coupées automatiquement si le visiteur a activé « réduire les animations ».
+
+== Nouveautés 1.1.1 ==
+* Mobile : logo centré, barre du bas flottante (Panier violet au centre) comme sur le site actuel.
+* Ordinateur : bouton loupe qui ouvre une barre de recherche ; menu toujours sur une seule ligne.
+
+== Nouveautés 1.1.2 ==
+* Section « Notre histoire » : nouvelle photo (fondatrice) en grand format, avec légende facultative (Personnaliser > Holy Moda > Notre histoire).
+* Bannière mobile : la photo passe au-dessus du texte pour que les visages restent visibles.
+
+== Nouveautés 1.1.3 ==
+* Bannière : retrait de l'étiquette flottante et de la barre de progression du haut.
+
+== Nouveautés 1.1.4 ==
+* Mises à jour automatiques depuis GitHub (ladechouingue/holymoda-theme) avec l'extension Git Updater.
