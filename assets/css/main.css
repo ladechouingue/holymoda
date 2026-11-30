@@ -892,3 +892,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 	.hm-gift__media { flex-basis: 100%; min-height: 0; aspect-ratio: 16 / 10; }
 	.hm-gift__media img { object-position: 50% 35%; }
 }
+
+/* v1.2.4 — Bloc « Offrir » sur mobile : photo entière, centrée, sans zoom */
+@media (max-width: 900px) {
+	.hm-gift__media { aspect-ratio: auto; min-height: 0; display: flex; justify-content: center; }
+	.hm-gift__media img, .hm-reveal.is-in .hm-gift__media .hm-drift { width: 100%; height: auto; object-fit: contain; object-position: 50% 50%; transform: none; }
+}

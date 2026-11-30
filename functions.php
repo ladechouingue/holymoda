@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HOLYMODA_VERSION', '1.2.3' );
+define( 'HOLYMODA_VERSION', '1.2.4' );
 define( 'HOLYMODA_URI', get_template_directory_uri() );
 define( 'HOLYMODA_DIR', get_template_directory() );
 
@@ -122,3 +122,22 @@ function holymoda_fallback_menu() {
 	}
 	echo '<ul class="hm-menu">' . implode( '', $links ) . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }
+
+/**
+ * Après chaque nouvelle version du thème (déployée depuis GitHub),
+ * vide le cache de WP Fastest Cache pour que les visiteurs voient tout de suite les changements.
+ */
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'holymoda_deployed_version' ) === HOLYMODA_VERSION ) {
+			return;
+		}
+		update_option( 'holymoda_deployed_version', HOLYMODA_VERSION, false );
+		if ( function_exists( 'wpfc_clear_all_cache' ) ) {
+			wpfc_clear_all_cache( true );
+		}
+		do_action( 'litespeed_purge_all' );
+	},
+	99
+);

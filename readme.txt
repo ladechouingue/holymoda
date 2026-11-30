@@ -1,6 +1,6 @@
 === Holy Moda ===
 Thème WooCommerce sur mesure — Holy Moda, la maison des bijoux glorieux.
-Version : 1.2.3 · WordPress 6.0+ · WooCommerce 7.0+ · PHP 7.4+
+Version : 1.2.4 · WordPress 6.0+ · WooCommerce 7.0+ · PHP 7.4+
 
 == Installation ==
 1. Sauvegarder le site (fichiers + base de données).
@@ -45,6 +45,10 @@ Les pages construites avec Elementor s'affichent en pleine largeur.
 
 == Nouveautés 1.1.3 ==
 * Bannière : retrait de l'étiquette flottante et de la barre de progression du haut.
+
+== Nouveautés 1.2.4 ==
+* Mobile : la photo du bloc « Offrir » s’affiche en entier, centrée, sans recadrage.
+* Le cache (WP Fastest Cache / LiteSpeed) est vidé automatiquement après chaque nouvelle version.
 
 == Nouveautés 1.2.3 ==
 * Mobile : la photo du bloc « Offrir » garde un format large (les deux personnes restent visibles).
