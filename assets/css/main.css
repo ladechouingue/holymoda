@@ -886,3 +886,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 	.hm-cat__go svg { width: 16px; height: 16px; }
 	.hm-cat__badge { top: 8px; left: 8px; font-size: 10px; padding: 4px 9px; }
 }
+
+/* v1.2.3 — Bloc « Offrir » : photo entière sur mobile */
+@media (max-width: 900px) {
+	.hm-gift__media { flex-basis: 100%; min-height: 0; aspect-ratio: 16 / 10; }
+	.hm-gift__media img { object-position: 50% 35%; }
+}
