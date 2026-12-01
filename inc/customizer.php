@@ -127,6 +127,23 @@ function holymoda_customizer_spec() {
 				'footer_tagline' => array( 'text', 'Signature du copyright' ),
 			),
 		),
+		'hm_contact' => array(
+			'title'  => 'Page contact',
+			'fields' => array(
+				'contact_title'   => array( 'text', 'Titre' ),
+				'contact_lead'    => array( 'textarea', 'Texte d’introduction' ),
+				'contact_address' => array( 'textarea', 'Adresse' ),
+				'contact_phone'   => array( 'text', 'Téléphone' ),
+				'contact_email'   => array( 'text', 'E-mail' ),
+				'contact_hours'   => array( 'textarea', 'Horaires (une ligne par jour)' ),
+				'contact_map'     => array( 'text', 'Recherche Google Maps (adresse ou nom du lieu) — vide = carte masquée' ),
+				'contact_form'    => array( 'text', 'Shortcode du formulaire (vide = premier formulaire WPForms)' ),
+				'faq1'            => array( 'textarea', 'Question 1 (Question|Réponse)' ),
+				'faq2'            => array( 'textarea', 'Question 2 (Question|Réponse)' ),
+				'faq3'            => array( 'textarea', 'Question 3 (Question|Réponse)' ),
+				'faq4'            => array( 'textarea', 'Question 4 (Question|Réponse)' ),
+			),
+		),
 		'hm_product' => array(
 			'title'  => 'Fiche produit',
 			'fields' => array(

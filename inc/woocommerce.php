@@ -171,7 +171,8 @@ function holymoda_single_usp() {
 			continue;
 		}
 		$parts   = array_map( 'trim', explode( '|', $raw, 2 ) );
-		$items[] = '<div><strong>' . esc_html( $parts[0] ) . '</strong>' . ( isset( $parts[1] ) ? '<span>' . esc_html( $parts[1] ) . '</span>' : '' ) . '</div>';
+		$icon    = array( 'product_usp1' => 'truck', 'product_usp2' => 'card', 'product_usp3' => 'chat' );
+		$items[] = '<div><span class="hm-usp__icon">' . holymoda_icon( $icon[ $key ], 22 ) . '</span><strong>' . esc_html( $parts[0] ) . '</strong>' . ( isset( $parts[1] ) ? '<span>' . esc_html( $parts[1] ) . '</span>' : '' ) . '</div>';
 	}
 	if ( $items ) {
 		echo '<div class="hm-product-usp">' . implode( '', $items ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -283,3 +284,20 @@ function holymoda_subcat_chips() {
 	}
 	echo '</div>';
 }
+
+
+/**
+ * Fiche produit : titre « Tu aimeras aussi » dans le style du thème.
+ */
+add_filter( 'woocommerce_product_related_products_heading', '__return_empty_string' );
+add_action(
+	'woocommerce_after_single_product_summary',
+	function () {
+		global $product;
+		if ( ! $product || ! wc_get_related_products( $product->get_id(), 1 ) ) {
+			return;
+		}
+		echo '<div class="hm-related-head hm-reveal"><p class="hm-script hm-gold-shine">' . esc_html__( 'Tu aimeras aussi', 'holymoda' ) . '</p><h2 class="hm-h2">' . holymoda_title( __( 'Dans le même esprit', 'holymoda' ) ) . '</h2></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	},
+	19
+);
