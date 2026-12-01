@@ -1,6 +1,6 @@
 === Holy Moda ===
 Thème WooCommerce sur mesure — Holy Moda, la maison des bijoux glorieux.
-Version : 1.3.5 · WordPress 6.0+ · WooCommerce 7.0+ · PHP 7.4+
+Version : 1.3.6 · WordPress 6.0+ · WooCommerce 7.0+ · PHP 7.4+
 
 == Installation ==
 1. Sauvegarder le site (fichiers + base de données).
@@ -24,6 +24,9 @@ WooCommerce › Réglages › Général : séparateur de milliers = espace, déc
 == Accueil Elementor ==
 Décocher « Utiliser l'accueil du thème » (Général & WhatsApp) pour afficher la page d'accueil Elementor existante.
 Les pages construites avec Elementor s'affichent en pleine largeur.
+
+== Nouveautés 1.3.6 ==
+* La barre de navigation du bas est masquée quand le menu mobile est ouvert.
 
 == Nouveautés 1.3.5 ==
 * Le CSS et le JS du thème sont servis sous un nom de fichier qui change à chaque mise à jour (le cache de l'hébergeur ignorait les « ?ver= »).
