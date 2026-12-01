@@ -11,7 +11,6 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$hm_img     = holymoda_media( 'hero_img1', 'large', 'hm-cover hm-contact-hero__img' );
 $hm_address = trim( (string) holymoda_opt( 'contact_address' ) );
 $hm_phone   = trim( (string) holymoda_opt( 'contact_phone' ) );
 $hm_email   = trim( (string) holymoda_opt( 'contact_email' ) );
@@ -48,23 +47,10 @@ for ( $hm_i = 1; $hm_i <= 4; $hm_i++ ) {
 ?>
 
 <section class="hm-contact-hero" data-hm-label="Contact">
-	<div class="hm-container hm-contact-hero__inner">
-		<div class="hm-contact-hero__text">
-			<p class="hm-script hm-gold-shine"><?php esc_html_e( 'À ton écoute', 'holymoda' ); ?></p>
-			<h1 class="hm-slide__title"><?php echo holymoda_title( holymoda_opt( 'contact_title' ) ); // phpcs:ignore ?></h1>
-			<p class="hm-slide__lead"><?php echo esc_html( holymoda_opt( 'contact_lead' ) ); ?></p>
-			<div class="hm-btns">
-				<?php if ( $hm_wa ) : ?>
-					<a class="hm-btn hm-btn--gold hm-glow" href="<?php echo esc_url( $hm_wa ); ?>" target="_blank" rel="noopener"><?php echo holymoda_icon( 'whatsapp', 20 ); // phpcs:ignore ?><?php esc_html_e( 'Écrire sur WhatsApp', 'holymoda' ); ?></a>
-				<?php endif; ?>
-				<?php if ( $hm_form ) : ?>
-					<a class="hm-btn hm-btn--ghost-light" href="#hm-contact-form"><?php esc_html_e( 'Envoyer un message', 'holymoda' ); ?></a>
-				<?php endif; ?>
-			</div>
-		</div>
-		<?php if ( $hm_img ) : ?>
-			<div class="hm-contact-hero__media"><?php echo $hm_img; // phpcs:ignore ?></div>
-		<?php endif; ?>
+	<div class="hm-container hm-contact-hero__inner hm-center">
+		<p class="hm-script hm-gold-shine"><?php esc_html_e( 'À ton écoute', 'holymoda' ); ?></p>
+		<h1 class="hm-h2 hm-contact-hero__title"><?php echo holymoda_title( holymoda_opt( 'contact_title' ) ); // phpcs:ignore ?></h1>
+		<p class="hm-contact-hero__lead"><?php echo esc_html( holymoda_opt( 'contact_lead' ) ); ?></p>
 	</div>
 </section>
 
@@ -108,54 +94,19 @@ for ( $hm_i = 1; $hm_i <= 4; $hm_i++ ) {
 
 <section class="hm-container hm-section hm-contact-main hm-reveal" data-hm-label="Message">
 	<div id="hm-contact-form" class="hm-contact-form">
-		<p class="hm-script hm-gold-shine"><?php esc_html_e( 'Un message ?', 'holymoda' ); ?></p>
-		<h2 class="hm-h2"><?php echo holymoda_title( 'Écris-nous' ); // phpcs:ignore ?></h2>
-		<p class="hm-contact-form__intro"><?php esc_html_e( 'Remplis ce formulaire, nous te répondons par e-mail au plus vite.', 'holymoda' ); ?></p>
+		<h2 class="hm-contact-form__title"><?php esc_html_e( 'Écris-nous', 'holymoda' ); ?></h2>
+		<p class="hm-contact-form__intro"><?php esc_html_e( 'Nous te répondons par e-mail au plus vite.', 'holymoda' ); ?></p>
 		<?php if ( $hm_form ) : ?>
 			<div class="hm-form"><?php echo $hm_form; // phpcs:ignore ?></div>
-		<?php elseif ( $hm_wa ) : ?>
-			<a class="hm-btn hm-btn--gold" href="<?php echo esc_url( $hm_wa ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Nous écrire sur WhatsApp', 'holymoda' ); ?></a>
+		<?php endif; ?>
+		<?php if ( $hm_wa ) : ?>
+			<a class="hm-contact-wa-line" href="<?php echo esc_url( $hm_wa ); ?>" target="_blank" rel="noopener">
+				<span class="hm-contact-wa-line__icon"><?php echo holymoda_icon( 'whatsapp', 20 ); // phpcs:ignore ?></span>
+				<span><strong><?php esc_html_e( 'Plus rapide :', 'holymoda' ); ?></strong> <?php esc_html_e( 'écris-nous sur WhatsApp', 'holymoda' ); ?></span>
+				<span aria-hidden="true">→</span>
+			</a>
 		<?php endif; ?>
 	</div>
-
-	<aside class="hm-contact-side">
-		<?php if ( $hm_wa ) : ?>
-			<div class="hm-contact-wa">
-				<span class="hm-contact-wa__icon"><?php echo holymoda_icon( 'whatsapp', 28 ); // phpcs:ignore ?></span>
-				<h3><?php esc_html_e( 'Le plus rapide : WhatsApp', 'holymoda' ); ?></h3>
-				<p><?php esc_html_e( 'Envoie-nous la photo ou le nom du bijou qui te plaît : on te conseille et on prépare ta commande.', 'holymoda' ); ?></p>
-				<a class="hm-btn hm-btn--gold" href="<?php echo esc_url( $hm_wa ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Ouvrir WhatsApp', 'holymoda' ); ?></a>
-			</div>
-		<?php endif; ?>
-		<?php
-		$hm_socials = array(
-			'instagram' => 'Instagram',
-			'tiktok'    => 'TikTok',
-			'facebook'  => 'Facebook',
-		);
-		$hm_has_social = false;
-		foreach ( $hm_socials as $hm_k => $hm_l ) {
-			if ( holymoda_opt( $hm_k ) ) {
-				$hm_has_social = true;
-			}
-		}
-		?>
-		<?php if ( $hm_has_social ) : ?>
-			<div class="hm-contact-social">
-				<h3><?php esc_html_e( 'Suis-nous', 'holymoda' ); ?></h3>
-				<?php if ( holymoda_opt( 'social_handle' ) ) : ?>
-					<p><?php echo esc_html( holymoda_opt( 'social_handle' ) ); ?></p>
-				<?php endif; ?>
-				<div class="hm-contact-social__links">
-					<?php foreach ( $hm_socials as $hm_k => $hm_l ) : ?>
-						<?php if ( holymoda_opt( $hm_k ) ) : ?>
-							<a href="<?php echo esc_url( holymoda_opt( $hm_k ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $hm_l ); ?></a>
-						<?php endif; ?>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		<?php endif; ?>
-	</aside>
 </section>
 
 <?php if ( $hm_map ) : ?>
