@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HOLYMODA_VERSION', '1.3.3' );
+define( 'HOLYMODA_VERSION', '1.3.4' );
 define( 'HOLYMODA_URI', get_template_directory_uri() );
 define( 'HOLYMODA_DIR', get_template_directory() );
 
@@ -90,8 +90,8 @@ add_action( 'widgets_init', 'holymoda_widgets_init' );
  */
 function holymoda_assets() {
 	wp_enqueue_style( 'holymoda-fonts', 'https://fonts.googleapis.com/css2?family=Cookie&family=Jost:wght@400;500;600;700;800&display=swap', array(), null );
-	wp_enqueue_style( 'holymoda-main', HOLYMODA_URI . '/assets/css/main.css', array(), HOLYMODA_VERSION );
-	wp_enqueue_script( 'holymoda-main', HOLYMODA_URI . '/assets/js/main.js', array(), HOLYMODA_VERSION, true );
+	wp_enqueue_style( 'holymoda-main', HOLYMODA_URI . '/assets/css/main.css', array(), HOLYMODA_VERSION . '.' . filemtime( HOLYMODA_DIR . '/assets/css/main.css' ) );
+	wp_enqueue_script( 'holymoda-main', HOLYMODA_URI . '/assets/js/main.js', array(), HOLYMODA_VERSION . '.' . filemtime( HOLYMODA_DIR . '/assets/js/main.js' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'holymoda_assets' );
 
@@ -136,6 +136,9 @@ add_action(
 		update_option( 'holymoda_deployed_version', HOLYMODA_VERSION, false );
 		if ( function_exists( 'wpfc_clear_all_cache' ) ) {
 			wpfc_clear_all_cache( true );
+		}
+		if ( isset( $GLOBALS['wp_fastest_cache'] ) && method_exists( $GLOBALS['wp_fastest_cache'], 'deleteCache' ) ) {
+			$GLOBALS['wp_fastest_cache']->deleteCache( true );
 		}
 		do_action( 'litespeed_purge_all' );
 	},

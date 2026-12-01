@@ -8,10 +8,39 @@
 	var overlay = document.querySelector( '.hm-nav-overlay' );
 	var closeBtn = document.querySelector( '.hm-nav__close' );
 
+	// Sur mobile, le panneau et le voile sont placés directement dans <body> :
+	// l'en-tête (effet verre, position sticky) ne peut plus les enfermer.
+	var navHome = nav ? document.createComment( 'hm-nav' ) : null;
+	var mqMobile = window.matchMedia( '(max-width: 900px)' );
+	function placeNav() {
+		if ( ! nav ) {
+			return;
+		}
+		if ( mqMobile.matches ) {
+			if ( nav.parentNode !== document.body ) {
+				nav.parentNode.insertBefore( navHome, nav );
+				document.body.appendChild( nav );
+				if ( overlay ) {
+					document.body.appendChild( overlay );
+				}
+			}
+		} else if ( navHome.parentNode && nav.parentNode === document.body ) {
+			navHome.parentNode.insertBefore( nav, navHome );
+			navHome.parentNode.removeChild( navHome );
+		}
+	}
+	placeNav();
+	if ( mqMobile.addEventListener ) {
+		mqMobile.addEventListener( 'change', placeNav );
+	} else if ( mqMobile.addListener ) {
+		mqMobile.addListener( placeNav );
+	}
+
 	function setMenu( open ) {
 		if ( ! nav || ! toggle ) {
 			return;
 		}
+		placeNav();
 		nav.classList.toggle( 'is-open', open );
 		document.documentElement.classList.toggle( 'hm-menu-open', open );
 		toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
