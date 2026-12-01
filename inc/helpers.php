@@ -166,8 +166,12 @@ function holymoda_whatsapp_url( $message = '' ) {
 	if ( '' === $number ) {
 		return '';
 	}
-	if ( '' === $message ) {
+	if ( '' === trim( (string) $message ) ) {
 		$message = holymoda_opt( 'whatsapp_msg' );
+	}
+	if ( '' === trim( (string) $message ) ) {
+		$defaults = holymoda_defaults();
+		$message  = $defaults['whatsapp_msg'];
 	}
 	return 'https://wa.me/' . $number . '?text=' . rawurlencode( $message );
 }
