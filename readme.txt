@@ -1,6 +1,6 @@
 === Holy Moda ===
 Thème WooCommerce sur mesure — Holy Moda, la maison des bijoux glorieux.
-Version : 1.3.0 · WordPress 6.0+ · WooCommerce 7.0+ · PHP 7.4+
+Version : 1.3.1 · WordPress 6.0+ · WooCommerce 7.0+ · PHP 7.4+
 
 == Installation ==
 1. Sauvegarder le site (fichiers + base de données).
@@ -45,6 +45,9 @@ Les pages construites avec Elementor s'affichent en pleine largeur.
 
 == Nouveautés 1.1.3 ==
 * Bannière : retrait de l'étiquette flottante et de la barre de progression du haut.
+
+== Nouveautés 1.3.1 ==
+* Boutons WhatsApp : si le numéro WhatsApp n’est pas rempli, le téléphone de la page contact est utilisé.
 
 == Nouveautés 1.3.0 ==
 * Nouvelle page « Nous contacter » (gabarit page-contact.php) : cartes adresse / téléphone / e-mail / horaires, formulaire WPForms restylé, bloc WhatsApp, réseaux, carte Google Maps, questions fréquentes. Réglages : Personnaliser › Holy Moda › Page contact.

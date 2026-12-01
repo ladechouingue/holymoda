@@ -160,6 +160,10 @@ function holymoda_url( $url ) {
 function holymoda_whatsapp_url( $message = '' ) {
 	$number = preg_replace( '/\D+/', '', (string) holymoda_opt( 'whatsapp' ) );
 	if ( '' === $number ) {
+		// Repli : téléphone de la page contact.
+		$number = preg_replace( '/\D+/', '', (string) holymoda_opt( 'contact_phone' ) );
+	}
+	if ( '' === $number ) {
 		return '';
 	}
 	if ( '' === $message ) {

@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 $hm_wa      = holymoda_whatsapp_url();
 $hm_has_wc  = class_exists( 'WooCommerce' );
 $hm_count   = ( $hm_has_wc && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
-$hm_number  = holymoda_opt( 'whatsapp' );
+$hm_number  = holymoda_opt( 'whatsapp' ) ? holymoda_opt( 'whatsapp' ) : holymoda_opt( 'contact_phone' );
 ?>
 </main>
 
