@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HOLYMODA_VERSION', '1.3.4' );
+define( 'HOLYMODA_VERSION', '1.3.5' );
 define( 'HOLYMODA_URI', get_template_directory_uri() );
 define( 'HOLYMODA_DIR', get_template_directory() );
 
@@ -88,10 +88,42 @@ add_action( 'widgets_init', 'holymoda_widgets_init' );
 /**
  * Styles et scripts.
  */
+/**
+ * Renvoie l'URL d'une copie du fichier dont le NOM change à chaque modification.
+ * Le cache serveur de l'hébergeur ignore le « ?ver= » : un nouveau nom de fichier
+ * garantit que les visiteurs reçoivent toujours la dernière version.
+ */
+function holymoda_asset_url( $rel ) {
+	$src = HOLYMODA_DIR . '/' . $rel;
+	if ( ! file_exists( $src ) ) {
+		return HOLYMODA_URI . '/' . $rel;
+	}
+	$hash = substr( md5_file( $src ), 0, 10 );
+	$info = pathinfo( $rel );
+	$name = $info['filename'] . '-' . $hash . '.' . $info['extension'];
+	$up   = wp_upload_dir( null, false );
+	if ( ! empty( $up['error'] ) ) {
+		return HOLYMODA_URI . '/' . $rel . '?ver=' . $hash;
+	}
+	$dir  = trailingslashit( $up['basedir'] ) . 'holymoda-assets';
+	$dest = $dir . '/' . $name;
+	if ( ! file_exists( $dest ) ) {
+		if ( ! wp_mkdir_p( $dir ) || ! @copy( $src, $dest ) ) {
+			return HOLYMODA_URI . '/' . $rel . '?ver=' . $hash;
+		}
+		foreach ( (array) glob( $dir . '/' . $info['filename'] . '-*.' . $info['extension'] ) as $old ) {
+			if ( $old && $old !== $dest ) {
+				@unlink( $old );
+			}
+		}
+	}
+	return set_url_scheme( trailingslashit( $up['baseurl'] ) . 'holymoda-assets/' . $name );
+}
+
 function holymoda_assets() {
 	wp_enqueue_style( 'holymoda-fonts', 'https://fonts.googleapis.com/css2?family=Cookie&family=Jost:wght@400;500;600;700;800&display=swap', array(), null );
-	wp_enqueue_style( 'holymoda-main', HOLYMODA_URI . '/assets/css/main.css', array(), HOLYMODA_VERSION . '.' . filemtime( HOLYMODA_DIR . '/assets/css/main.css' ) );
-	wp_enqueue_script( 'holymoda-main', HOLYMODA_URI . '/assets/js/main.js', array(), HOLYMODA_VERSION . '.' . filemtime( HOLYMODA_DIR . '/assets/js/main.js' ), true );
+	wp_enqueue_style( 'holymoda-main', holymoda_asset_url( 'assets/css/main.css' ), array(), null );
+	wp_enqueue_script( 'holymoda-main', holymoda_asset_url( 'assets/js/main.js' ), array(), null, true );
 }
 add_action( 'wp_enqueue_scripts', 'holymoda_assets' );
 
